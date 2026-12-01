@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
- inline {
+@theme inline {
   --color-border: hsl(var(--border));
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
