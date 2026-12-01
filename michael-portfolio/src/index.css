@@ -2903,6 +2903,7 @@ h3,
   line-height: 1.4;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
+  line-clamp: 4;
 }
 
 .projects-cube-card__tech {
@@ -4194,6 +4195,7 @@ h3,
   .projects-cube-card__summary {
     font-size: 0.68rem;
     -webkit-line-clamp: 3;
+    line-clamp: 3;
   }
 
   .projects-cube-card__tech {
@@ -4235,6 +4237,7 @@ h3,
     font-size: 0.62rem;
     line-height: 1.32;
     -webkit-line-clamp: 3;
+    line-clamp: 3;
   }
 
   .projects-cube__controls {
