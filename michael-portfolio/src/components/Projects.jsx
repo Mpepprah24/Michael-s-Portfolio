@@ -122,7 +122,7 @@ const projects = [
         label: "Gallery",
       },
     ],
-    github: null,
+    github: "https://github.com/Mpepprah24/IST402FinalProject-Art-Gallery",
   },
 ];
 
@@ -165,7 +165,7 @@ const cubeFaces = [
     label: "HCDD discovery",
     projects: [projects[4]],
     rotateX: 90,
-    rotateY: 270,
+    rotateY: 360,
   },
   {
     id: "bottom-nsbe",
@@ -173,7 +173,7 @@ const cubeFaces = [
     label: "NSBE website",
     projects: [projects[5]],
     rotateX: -90,
-    rotateY: 270,
+    rotateY: 360,
   },
   {
     id: "front-gallery",
