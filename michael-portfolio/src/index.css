@@ -2064,6 +2064,7 @@ h3,
 }
 
 .home-skills__heading {
+  margin-inline: auto;
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 

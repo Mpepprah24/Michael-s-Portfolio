@@ -24,10 +24,9 @@ export const AboutSection = () => {
         <p className="social-contact__eyebrow">A LITTLE ABOUT ME</p>
         <h2 id="about-title">Design-minded. Curious by nature.</h2>
         <p>
-          I&apos;m Michael, a full-stack developer and creative builder, and a Human-Centered
-          Design and Development graduate from Penn State Harrisburg. I&apos;m passionate
-          about UI/UX design, product management, and the thoughtful details that make
-          technology feel intuitive.
+          I&apos;m Michael, a Human-Centered Design and Development major at Penn State
+          Harrisburg. My studies focus on understanding people&apos;s needs and shaping
+          thoughtful digital experiences.
         </p>
         <p>
           With a background in art and a love of technology, I enjoy bringing both sides
