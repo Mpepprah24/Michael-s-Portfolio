@@ -207,7 +207,19 @@ function ProjectMedia({ project }) {
             playsInline
           />
         ) : (
-          <img src={screenshot.src} alt={screenshot.alt} />
+          project.liveUrl ? (
+            <a
+              className="projects-cube__media-link"
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${project.title} site in a new tab`}
+            >
+              <img src={screenshot.src} alt={screenshot.alt} />
+            </a>
+          ) : (
+            <img src={screenshot.src} alt={screenshot.alt} />
+          )
         )
       ) : (
         <div className="projects-cube__empty" aria-hidden="true">
@@ -243,9 +255,7 @@ function ProjectMedia({ project }) {
 
 function ProjectCard({ project }) {
   return (
-    <article
-      className={`projects-cube-card${project.id === "hcdd-discovery" ? " projects-cube-card--hcdd" : ""}`}
-    >
+    <article className="projects-cube-card">
       <ProjectMedia project={project} />
       <div className="projects-cube-card__details">
         <p className="projects-cube-card__meta">
@@ -322,7 +332,7 @@ export const Projects = () => {
   const handleCubeClick = (event) => {
     if (
       event.target instanceof Element
-      && event.target.closest("a, button, video, input, .projects-cube-card__details")
+      && event.target.closest("a, button, video, input")
     ) return;
     rotateTo(activeFace + 1);
   };
@@ -358,32 +368,36 @@ export const Projects = () => {
 
       <div className="projects-cube-showcase">
         <div className="projects-cube__viewport">
-          <motion.div
-            className="projects-cube"
-            animate={{
-              rotateX: face.rotateX,
-              rotateY: face.rotateY,
-            }}
-            transition={{
-              duration: reduceMotion ? 0.01 : 1,
-              ease: [0.2, 0.8, 0.2, 1],
-            }}
-            onPointerUp={handleCubeClick}
+          <div
+            className="projects-cube__interaction"
+            onClick={handleCubeClick}
             onKeyDown={handleCubeKeyDown}
             role="group"
             aria-roledescription="rotating 3D project cube"
             aria-label={`Project cube, ${face.label} face. Click or press Enter or Space to rotate to the next face.`}
             tabIndex={0}
           >
-            {cubeFaces.map((cubeFace, index) => (
-              <CubeFace
-                key={cubeFace.id}
-                face={cubeFace}
-                index={index}
-                activeIndex={activeFace}
-              />
-            ))}
-          </motion.div>
+            <motion.div
+              className="projects-cube"
+              animate={{
+                rotateX: face.rotateX,
+                rotateY: face.rotateY,
+              }}
+              transition={{
+                duration: reduceMotion ? 0.01 : 1,
+                ease: [0.2, 0.8, 0.2, 1],
+              }}
+            >
+              {cubeFaces.map((cubeFace, index) => (
+                <CubeFace
+                  key={cubeFace.id}
+                  face={cubeFace}
+                  index={index}
+                  activeIndex={activeFace}
+                />
+              ))}
+            </motion.div>
+          </div>
         </div>
 
         <p className="projects-cube__hint">
