@@ -88,14 +88,14 @@ const projects = [
   },
   {
     id: "hcdd-discovery",
-    title: "HCDD Discovery Prototype",
+    title: "HCDD: Discover the Major",
     category: "Design",
-    status: "Coming soon",
     summary:
-      "I’m designing a clearer way for incoming students to understand Human-Centered Design and Development at Penn State Harrisburg. The prototype focuses on the questions prospective students need answered as they decide whether the program fits them.",
+      "The purpose of this Figma project was to develop an application that informs users about the Human-Centered Design and Development major (HCDD). After research about the major and the targeted users for the prototype, the goal was to inform users about HCDD as a major and field of study, design a quiz for a more personalized experience, and give users the opportunity to explore career opportunities with an HCDD degree.",
     tech: ["Figma", "UX Research", "Prototyping"],
     screenshots: [],
-    github: null,
+    liveUrl: "https://verify-stylus-05011246.figma.site/",
+    liveLabel: "View Figma site",
   },
   {
     id: "nsbe-psh",
@@ -261,6 +261,16 @@ function ProjectCard({ project }) {
             rel="noopener noreferrer"
           >
             View on GitHub <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        {project.liveUrl && (
+          <a
+            className="projects-cube-card__github"
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {project.liveLabel ?? "View project"} <span aria-hidden="true">↗</span>
           </a>
         )}
       </div>
