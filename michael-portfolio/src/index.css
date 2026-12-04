@@ -2854,7 +2854,8 @@ h3,
   min-height: 0;
   grid-template-rows: auto auto minmax(0, 1fr) auto auto;
   gap: 0.35rem;
-  overflow: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
   padding: 0.85rem 1rem 0.75rem;
   background:
     linear-gradient(145deg, hsl(var(--card) / 0.96), hsl(var(--background) / 0.98));
@@ -2885,18 +2886,14 @@ h3,
 }
 
 .projects-cube-card__details h3 {
-  overflow: hidden;
   margin: 0;
   color: hsl(var(--foreground));
   font-size: clamp(1.2rem, 2.5vw, 1.65rem);
   letter-spacing: -0.045em;
   line-height: 1.08;
-  text-overflow: ellipsis;
 }
 
 .projects-cube-card__summary {
-  display: -webkit-box;
-  overflow: hidden;
   margin: 0;
   color: hsl(var(--foreground) / 0.72);
   font-size: 0.76rem;
@@ -4194,8 +4191,6 @@ h3,
 
   .projects-cube-card__summary {
     font-size: 0.68rem;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
   }
 
   .projects-cube-card__tech {
@@ -4236,8 +4231,6 @@ h3,
   .projects-cube-card__summary {
     font-size: 0.62rem;
     line-height: 1.32;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
   }
 
   .projects-cube__controls {

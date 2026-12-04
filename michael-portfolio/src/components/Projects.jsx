@@ -243,7 +243,9 @@ function ProjectMedia({ project }) {
 
 function ProjectCard({ project }) {
   return (
-    <article className="projects-cube-card">
+    <article
+      className={`projects-cube-card${project.id === "hcdd-discovery" ? " projects-cube-card--hcdd" : ""}`}
+    >
       <ProjectMedia project={project} />
       <div className="projects-cube-card__details">
         <p className="projects-cube-card__meta">
@@ -318,7 +320,10 @@ export const Projects = () => {
   };
 
   const handleCubeClick = (event) => {
-    if (event.target instanceof Element && event.target.closest("a, button, video, input")) return;
+    if (
+      event.target instanceof Element
+      && event.target.closest("a, button, video, input, .projects-cube-card__details")
+    ) return;
     rotateTo(activeFace + 1);
   };
 
@@ -363,7 +368,7 @@ export const Projects = () => {
               duration: reduceMotion ? 0.01 : 1,
               ease: [0.2, 0.8, 0.2, 1],
             }}
-            onClick={handleCubeClick}
+            onPointerUp={handleCubeClick}
             onKeyDown={handleCubeKeyDown}
             role="group"
             aria-roledescription="rotating 3D project cube"
