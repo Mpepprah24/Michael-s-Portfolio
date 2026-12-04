@@ -93,7 +93,13 @@ const projects = [
     summary:
       "The purpose of this Figma project was to develop an application that informs users about the Human-Centered Design and Development major (HCDD). After research about the major and the targeted users for the prototype, the goal was to inform users about HCDD as a major and field of study, design a quiz for a more personalized experience, and give users the opportunity to explore career opportunities with an HCDD degree.",
     tech: ["Figma", "UX Research", "Prototyping"],
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/projects/hcdd-discover-major-preview.png",
+        alt: "HCDD Discover the Major Figma site homepage",
+        label: "Homepage",
+      },
+    ],
     liveUrl: "https://verify-stylus-05011246.figma.site/",
     liveLabel: "View Figma site",
   },
