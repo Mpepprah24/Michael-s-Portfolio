@@ -414,15 +414,14 @@ export const Projects = () => {
             </svg>
           </button>
         </nav>
-        {projectUrl && (
-          <a
-            className="projects-cube__project-link"
-            href={projectUrl}
-          >
+      </div>
+      {projectUrl && (
+        <div className="projects-cube__project-action">
+          <a className="projects-cube__project-link" href={projectUrl}>
             {projectLinkLabel} <span aria-hidden="true">↗</span>
           </a>
-        )}
-      </div>
+        </div>
+      )}
     </motion.section>
   );
 };
