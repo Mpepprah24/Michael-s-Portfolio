@@ -207,19 +207,7 @@ function ProjectMedia({ project }) {
             playsInline
           />
         ) : (
-          project.liveUrl ? (
-            <a
-              className="projects-cube__media-link"
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${project.title} site in a new tab`}
-            >
-              <img src={screenshot.src} alt={screenshot.alt} />
-            </a>
-          ) : (
-            <img src={screenshot.src} alt={screenshot.alt} />
-          )
+          <img src={screenshot.src} alt={screenshot.alt} />
         )
       ) : (
         <div className="projects-cube__empty" aria-hidden="true">
@@ -271,26 +259,6 @@ function ProjectCard({ project }) {
             <li key={item}>{item}</li>
           ))}
         </ul>
-        {project.github && (
-          <a
-            className="projects-cube-card__github"
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View on GitHub <span aria-hidden="true">↗</span>
-          </a>
-        )}
-        {project.liveUrl && (
-          <a
-            className="projects-cube-card__github"
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {project.liveLabel ?? "View project"} <span aria-hidden="true">↗</span>
-          </a>
-        )}
       </div>
     </article>
   );
@@ -324,6 +292,11 @@ export const Projects = () => {
   const [activeFace, setActiveFace] = useState(0);
   const reduceMotion = useReducedMotion();
   const face = cubeFaces[activeFace];
+  const project = face.projects[0];
+  const projectUrl = project.liveUrl ?? project.github;
+  const projectLinkLabel = project.liveUrl
+    ? project.liveLabel ?? "View project"
+    : "View on GitHub";
 
   const rotateTo = (index) => {
     setActiveFace((index + cubeFaces.length) % cubeFaces.length);
@@ -441,6 +414,14 @@ export const Projects = () => {
             </svg>
           </button>
         </nav>
+        {projectUrl && (
+          <a
+            className="projects-cube__project-link"
+            href={projectUrl}
+          >
+            {projectLinkLabel} <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </div>
     </motion.section>
   );
